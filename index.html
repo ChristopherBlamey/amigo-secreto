@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amigo secreto navideño</title>
+<meta name="claude:search" content="Página de amigo secreto de Navidad con el sorteo ya hecho. Cada participante entra al mismo link, toca su nombre, confirma y abre un regalo animado que le muestra a quién le toca regalar, junto con el presupuesto y la fecha del intercambio. Estilo navideño en verde, rojo y dorado.">
+<style>
+:root{color-scheme:dark;--bg:#0f3d2e;--deep:#0a2a20;--red:#c8102e;--gold:#f2c14e;--ink:#fdf8ec;--soft:#cfe3d8;--card:#134a38}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2{font-family:"Brush Script MT","Segoe Script",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+.wrap{max-width:620px;margin:0 auto;padding:0 18px}
+button{font:800 18px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border:0;border-radius:14px;min-height:52px;padding:10px 18px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--red);padding:26px 0 22px;position:relative}
+header .wrap{display:flex;align-items:center;gap:16px}
+header h1{font-size:clamp(38px,9vw,52px)}
+header svg{flex:none;width:78px;height:78px}
+.lights{position:absolute;inset:0 0 auto;height:10px;background:radial-gradient(circle at 10px 5px,var(--gold) 3px,transparent 4px) 0 0/40px 10px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.facts span{background:rgba(0,0,0,.2);border-radius:999px;padding:4px 14px;font-weight:800}
+</style>
+<header>
+  <div class="lights"></div>
+  <div class="wrap">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 L80 62 H20Z" fill="#1f7a55"/><path d="M50 30 L88 88 H12Z" fill="#17694a"/><rect x="44" y="86" width="12" height="10" fill="#7a4a2a"/><circle cx="50" cy="8" r="6" fill="#f2c14e"/><circle cx="38" cy="58" r="4" fill="#f2c14e"/><circle cx="62" cy="72" r="4" fill="#fdf8ec"/><circle cx="44" cy="78" r="4" fill="#c8102e" stroke="#fdf8ec"/></svg>
+    <div>
+      <h1>Amigo secreto</h1>
+      <div class="facts"><span>Presupuesto: $50.000</span><span>Intercambio: 24 de diciembre</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+#pick{padding:30px 0 40px}
+#pick h2{font-size:34px;color:var(--gold)}
+#pick p{color:var(--soft);margin:6px 0 18px}
+#names{display:grid;gap:12px}
+#names button{background:var(--card);color:var(--ink);border:2px solid #2d6b55;text-align:left;font-size:20px;padding:14px 20px}
+#names button:hover{border-color:var(--gold)}
+#conf{background:var(--card);border-radius:18px;padding:22px;text-align:center;margin-top:18px}
+#conf p{font-size:20px;color:var(--ink);margin:0 0 16px}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.yes{background:var(--red);color:#fff}
+.no{background:transparent;color:var(--soft);border:2px solid #2d6b55}
+</style>
+<main id="pick" class="wrap">
+  <h2>¿Quién eres?</h2>
+  <p>Toca tu nombre para ver a quién le tienes que regalar. Solo el tuyo.</p>
+  <div id="names"></div>
+  <div id="conf" class="hide" role="dialog" aria-live="polite">
+    <p id="q"></p>
+    <div class="btns"><button class="yes" id="ok" type="button">Sí, soy yo</button><button class="no" id="cancel" type="button">No</button></div>
+  </div>
+</main>
+
+<style>
+#rev{padding:28px 0 50px;text-align:center}
+#rev h2{font-size:clamp(32px,8vw,44px);color:var(--gold)}
+#tap{color:var(--soft);font-weight:600;margin:8px 0 0}
+#gift{background:none;border:0;padding:0;margin:18px auto 0;display:block;width:min(66vw,240px)}
+#gift svg{width:100%;height:auto;overflow:visible}
+#lid{transition:transform .8s cubic-bezier(.3,1.4,.5,1);transform-box:fill-box;transform-origin:50% 50%}
+#gift.open #lid{transform:translate(30px,-70px) rotate(25deg)}
+#gift:not(.open) svg{animation:wig 2.4s ease-in-out infinite}
+@keyframes wig{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-4deg)}90%{transform:rotate(4deg)}95%{transform:rotate(-2deg)}}
+#who{opacity:0;transform:translateY(16px);transition:.6s .4s}
+#who.on{opacity:1;transform:none}
+#who .lbl{font-size:18px;color:var(--soft);margin:12px 0 0}
+#rcv{font-family:"Brush Script MT","Segoe Script",Georgia,serif;font-size:clamp(42px,12vw,66px);line-height:1.05;color:#fff;margin:4px 0 0;overflow-wrap:anywhere}
+.note{margin:20px auto 0;max-width:400px;color:var(--soft);font-size:15px}
+#back{background:transparent;color:var(--soft);text-decoration:underline;margin-top:14px;font-size:16px}
+</style>
+<section id="rev" class="wrap hide" aria-live="polite">
+  <h2 id="hi"></h2>
+  <p id="tap">Toca el regalo para abrirlo</p>
+  <button id="gift" type="button" aria-label="Abrir regalo">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <rect x="30" y="90" width="140" height="100" rx="8" fill="#c8102e"/>
+      <rect x="90" y="90" width="20" height="100" fill="#f2c14e"/>
+      <g id="lid">
+        <rect x="20" y="66" width="160" height="30" rx="8" fill="#e01b3c"/>
+        <rect x="90" y="66" width="20" height="30" fill="#f2c14e"/>
+        <path d="M100 66 C70 30 50 50 70 64 Z M100 66 C130 30 150 50 130 64 Z" fill="#f2c14e"/>
+      </g>
+    </svg>
+  </button>
+  <div id="who">
+    <p class="lbl">Te toca regalarle a</p>
+    <p id="rcv"></p>
+    <p class="note">Presupuesto $50.000 · Intercambio el 24 de diciembre.<br>Es secreto: no se lo cuentes a nadie.</p>
+  </div>
+  <button id="back" type="button">Volver</button>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const D=[["Blamey Díaz","0d00000001130135412f050d040437"],["Mandiola Jeldes","0c0d170401184402a2c00816"],["Cavieres Blamey","0300180d0d0e082741270c000d043d"]];
+const K="NavidadFamilia";
+const dec=h=>new TextDecoder().decode(new Uint8Array(h.match(/../g).map((x,i)=>parseInt(x,16)^K.charCodeAt(i%K.length))));
+let sel=null;
+const box=$('names');
+D.forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.textContent=d[0];b.addEventListener('click',()=>{sel=i;$('q').textContent=`¿Eres ${d[0]}?`;$('conf').classList.remove('hide');$('conf').scrollIntoView({behavior:'smooth',block:'center'})});box.appendChild(b)});
+$('cancel').addEventListener('click',()=>{sel=null;$('conf').classList.add('hide')});
+$('ok').addEventListener('click',()=>{
+  if(sel==null)return;
+  $('hi').textContent=`¡Hola, ${D[sel][0]}!`;
+  $('rcv').textContent=dec(D[sel][1]);
+  $('gift').classList.remove('open');$('who').classList.remove('on');$('tap').classList.remove('hide');
+  $('pick').classList.add('hide');$('conf').classList.add('hide');$('rev').classList.remove('hide');window.scrollTo(0,0);
+});
+$('gift').addEventListener('click',()=>{$('gift').classList.add('open');$('who').classList.add('on');$('tap').classList.add('hide')});
+$('back').addEventListener('click',()=>{sel=null;$('rcv').textContent='';$('rev').classList.add('hide');$('pick').classList.remove('hide');window.scrollTo(0,0)});
+}
+</script>
+</body>
+</html>
